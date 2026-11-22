@@ -21,6 +21,7 @@
 import React from "react";
 import FormBuilder, { type FormInput } from "../lib/FormBuilder";
 import Expense from "../../data/Expense";
+import { View,ScrollView } from "react-native";
 
 interface ExpenseFormBuilderProps {
     onSubmit: (values: Record<string, string>) => void;
@@ -33,7 +34,7 @@ const ExpenseFormBuilder = ({
     initialValues = {},
     submitButtonText = "Submit"
 }: ExpenseFormBuilderProps) => {
-    return (
+    return ( 
         <FormBuilder
             inputs={Expense as FormInput[]}
             initialValues={initialValues}

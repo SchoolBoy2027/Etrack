@@ -7,7 +7,7 @@
  * Provides reusable methods for converting and formatting
  * dates using the YYYY-MM-DD format.
  */
-
+import { Timestamp } from "firebase/firestore";
 class DateUtils {
 
     /**
@@ -80,6 +80,21 @@ class DateUtils {
      */
     public static currentTimestamp(): number {
         return Date.now();
+    }
+
+    public static timestampToString(timestamp: Timestamp): string {
+        return DateUtils.dateToString(timestamp.toDate());
+    }
+
+
+    public static stringToTimestamp(value: string): Timestamp {
+        const date = DateUtils.stringToDate(value);
+
+        if (date === null) {
+            throw new Error("Invalid date: " + value);
+        }
+
+        return Timestamp.fromDate(date);
     }
 }
 

@@ -285,7 +285,7 @@ class FormValidator {
             return;
         }
 
-        if (/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(value)) {
+        if ((/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(value)) || (value.includes("<") || value.includes(">"))) {
             this.errors[input.name] = "Text contains invalid control characters";
             return;
         }
