@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "ETrack",
-    "slug": "ETrack",
+    "name": "ETrackDb",
+    "slug": "etrackdb",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
-    "scheme": "etrack",
+    "scheme": "etrackdb",
     "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -33,6 +33,7 @@
           "imageWidth": 76
         }
       ],
+<<<<<<< HEAD
       [
         "expo-notifications",
         {
@@ -42,6 +43,9 @@
       ],
       "@react-native-community/datetimepicker",
       "expo-image",
+=======
+      "@react-native-community/datetimepicker",
+>>>>>>> c3b600c1024cb123a4c6052fdb6e870f74001773
       "expo-web-browser"
     ],
     "experiments": {

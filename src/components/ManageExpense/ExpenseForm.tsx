@@ -30,7 +30,7 @@ import ExpenseFormBuilder from "./ExpenseFormBuilder";
  * stored as a string in YYYY-MM-DD format.
  */
 interface Expense {
-    expense_id: string;
+    id: string;
     description: string;
     amount: number;
     expense_date: string;
@@ -98,11 +98,11 @@ const ExpenseForm = ({ expense, onSubmit, onDelete }: ExpenseFormProps) => {
         submitButtonText = "Update Expense";
     }
 
-    const handleSubmit = (values: Record<string, string>) => {
-        if (onSubmit) {
-            onSubmit(values);
-        }
-    };
+const handleSubmit = (values: Record<string, string>) => {
+    if (onSubmit) {
+        onSubmit(values);
+    }
+};
 
     return (
         <View>
@@ -117,7 +117,7 @@ const ExpenseForm = ({ expense, onSubmit, onDelete }: ExpenseFormProps) => {
                 <Pressable
                     onPress={() => {
                         if (onDelete) {
-                            onDelete(expense.expense_id);
+                            onDelete(expense.id);
                         }
                     }}
                     style={{

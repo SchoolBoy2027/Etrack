@@ -18,8 +18,8 @@ import {
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 import ExpenseDisplay from "@/components/ExpenseOutput/ExpenseDisplay";
-import DateUtils from "@/components/lib/DateUtils";
-import testdata from "@/data/testData";
+//import { Timestamp } from "firebase/firestore";
+import DBWrapper from "@/components/lib/DBWrapper";
 
 import NotificationWrapper from "@/components/lib/NotificationWrapper";
 
@@ -77,6 +77,39 @@ const HomeScreen = () => {
 
   const router = useRouter();
 
+  useEffect(() => {
+    const initialize = async () => {
+      try {
+        console.log(
+          "Firebase Project:",
+          process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID
+        );
+
+        /*            await DBWrapper.login(
+                        "jrc9596@gmail.com",
+                        "EtrackDB26"  
+        
+                        
+                    );
+                    */
+        await DBWrapper.login(
+          "john.r.cox-1@ou.edu",
+          "Assign5"
+        );
+
+            const data = await DBWrapper.select("expense");
+        setExpenses(data);
+
+      } catch (error) {
+        console.error("Initialization failed:", error);
+      }
+    };
+
+    initialize();
+  }, []);
+
+
+
   const handleBack = () => {
     console.log('back pressed');
     if (showExpenseForm) {
@@ -90,7 +123,7 @@ const HomeScreen = () => {
     }
   };
 
-  const [expenses, setExpenses] = useState([...testdata]);
+  const [expenses, setExpenses] = useState<any[]>([]);
 
   const handleAddExpense = () => {
     setSelectedExpense(undefined);
@@ -98,67 +131,85 @@ const HomeScreen = () => {
   };
 
 
-  /**
-   * handleSubmitExpense()
-   * Adds a new expense or updates an existing expense.
-   *
-   * @param values - Validated form values.
-   * @returns void
-   */
-  const handleSubmitExpense = (values: Record<string, string>): void => {
+  const handleSubmitExpense = async (
+    values: Record<string, string>
+  ): Promise<void> => {
 
-    let updatedExpenses = [...expenses];
+    const expenseValues = {
+      description: values.description,
+      amount: Number(values.amount),
+      expense_date: values.expense_date,
+      user_id: "TGUNlJW9CGJMnzq7vvsy"
+    };
 
-    if (selectedExpense) {
-      const expenseIndex = updatedExpenses.findIndex(
-        (expense) => expense.expense_id === selectedExpense.expense_id
-      );
+    try {
+      if (selectedExpense) {
+        await DBWrapper.update(
+          "expense",
+          expenseValues,
+          { id: selectedExpense.id }
+        );
 
-      if (expenseIndex !== -1) {
-        updatedExpenses[expenseIndex] = {
-          ...updatedExpenses[expenseIndex],
-          description: values.description,
-          amount: Number(values.amount),
-          expense_date: values.expense_date
-        };
+        setExpenseMessage("Expense updated successfully.");
+      } else {
+        await DBWrapper.insert("expense", expenseValues);
+
+        setExpenseMessage("Expense added successfully.");
       }
 
+<<<<<<< HEAD
       setExpenseMessage("Expense updated successfully.");
       sendNote("Expense updated, did you finally pay it?!?!?");
 
+=======
+      const data = await DBWrapper.select("expense");
+>>>>>>> c3b600c1024cb123a4c6052fdb6e870f74001773
 
-    } else {
-      const newExpense = {
-        expense_id: String(DateUtils.currentTimestamp()),
-        description: values.description,
-        amount: Number(values.amount),
-        expense_date: values.expense_date
-      };
+      setExpenses(data);
+      setSelectedExpense(undefined);
+      setShowExpenseForm(false);
 
+<<<<<<< HEAD
       updatedExpenses.push(newExpense);
 
       setExpenseMessage("Expense added successfully.");
       sendNote("Yet another expense added! You're really gonna have to make more money! ");
+=======
+    } catch (error) {
+      console.error("Error saving expense:", error);
+>>>>>>> c3b600c1024cb123a4c6052fdb6e870f74001773
     }
-
-    setExpenses(updatedExpenses);
-    setSelectedExpense(undefined);
-    setShowExpenseForm(false);
-
-    return;
   };
+  /**
+   * handleDeleteExpense 
+   * @param expenseId 
+   */
+  const handleDeleteExpense = async (expenseId: string) => {
+    try {
+      await DBWrapper.delete("expense", { id: expenseId });
 
-
-  const handleDeleteExpense = (expenseId: string) => {
-    setExpenses((currentExpenses) => {
-      return currentExpenses.filter((expense) => {
-        return expense.expense_id !== expenseId;
+      setExpenses((currentExpenses) => {
+        return currentExpenses.filter((expense) => {
+          return expense.id !== expenseId;
+        });
       });
+<<<<<<< HEAD
     });
     setSelectedExpense(undefined);
     setShowExpenseForm(false);
     setExpenseMessage("Expense deleted successfully.");
     sendNote("You deleted an expense, Why? They don't just go away?!?!? ");
+=======
+
+      setSelectedExpense(undefined);
+      setShowExpenseForm(false);
+      setExpenseMessage("Expense deleted successfully.");
+
+    } catch (error) {
+      console.error("Error deleting expense:", error);
+      setExpenseMessage("Error deleting expense.");
+    }
+>>>>>>> c3b600c1024cb123a4c6052fdb6e870f74001773
   };
 
   const [selectedExpense, setSelectedExpense] =
@@ -166,8 +217,10 @@ const HomeScreen = () => {
 
   const handleCardPress = (expenseId: string) => {
     const expense = expenses.find((item) => {
-      return item.expense_id === expenseId;
+      return item.id === expenseId;
     });
+
+    console.log("Selected expense:", expense);
 
     if (expense) {
       setSelectedExpense(expense);
@@ -183,7 +236,7 @@ const HomeScreen = () => {
             <Text style={styles.buttonText}>Back</Text>
           </Pressable>
 
-          <Text style={styles.title}>ETrack</Text>
+          <Text style={styles.title}>ETrack DB</Text>
 
           <Pressable onPress={handleAddExpense}>
             <Text style={styles.buttonText}>Add Expense</Text>

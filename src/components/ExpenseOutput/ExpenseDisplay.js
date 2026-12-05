@@ -16,7 +16,7 @@ const ExpenseDisplay = ({
    
 
     const [showAll, setShowAll] = useState(false);
-
+    //todo move to dateutils
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - 30);
 
