@@ -97,7 +97,7 @@ const HomeScreen = () => {
           "Assign5"
         );
 
-            const data = await DBWrapper.select("expense");
+        const data = await DBWrapper.select("expense");
         setExpenses(data);
 
       } catch (error) {
@@ -157,27 +157,14 @@ const HomeScreen = () => {
         setExpenseMessage("Expense added successfully.");
       }
 
-<<<<<<< HEAD
-      setExpenseMessage("Expense updated successfully.");
-      sendNote("Expense updated, did you finally pay it?!?!?");
-
-=======
       const data = await DBWrapper.select("expense");
->>>>>>> c3b600c1024cb123a4c6052fdb6e870f74001773
 
       setExpenses(data);
       setSelectedExpense(undefined);
       setShowExpenseForm(false);
 
-<<<<<<< HEAD
-      updatedExpenses.push(newExpense);
-
-      setExpenseMessage("Expense added successfully.");
-      sendNote("Yet another expense added! You're really gonna have to make more money! ");
-=======
     } catch (error) {
       console.error("Error saving expense:", error);
->>>>>>> c3b600c1024cb123a4c6052fdb6e870f74001773
     }
   };
   /**
@@ -193,13 +180,6 @@ const HomeScreen = () => {
           return expense.id !== expenseId;
         });
       });
-<<<<<<< HEAD
-    });
-    setSelectedExpense(undefined);
-    setShowExpenseForm(false);
-    setExpenseMessage("Expense deleted successfully.");
-    sendNote("You deleted an expense, Why? They don't just go away?!?!? ");
-=======
 
       setSelectedExpense(undefined);
       setShowExpenseForm(false);
@@ -209,7 +189,6 @@ const HomeScreen = () => {
       console.error("Error deleting expense:", error);
       setExpenseMessage("Error deleting expense.");
     }
->>>>>>> c3b600c1024cb123a4c6052fdb6e870f74001773
   };
 
   const [selectedExpense, setSelectedExpense] =
