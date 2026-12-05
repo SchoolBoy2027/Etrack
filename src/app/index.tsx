@@ -21,12 +21,44 @@ import ExpenseDisplay from "@/components/ExpenseOutput/ExpenseDisplay";
 import DateUtils from "@/components/lib/DateUtils";
 import testdata from "@/data/testData";
 
+import NotificationWrapper from "@/components/lib/NotificationWrapper";
+
 const HomeScreen = () => {
   const [showExpenseForm, setShowExpenseForm] = useState(false);
   const [expenseMessage, setExpenseMessage] = useState<string>("");
+  const [authorized, setAuthorized] = useState<boolean>(false);
+
   /**
-   * Clears the expense message 60 seconds after it changes.
+   * 
    */
+  useEffect(() => {
+    NotificationWrapper.initialize();
+
+    async function initializeNotifications() {
+      const permission =
+        await NotificationWrapper.requestPermissions();
+
+      setAuthorized(permission);
+    }
+
+    initializeNotifications();
+  }, []);
+
+  /**
+    * sendNote = async (msg: string)
+    * @param msg 
+    */
+  const sendNote = async (msg: string): Promise<void> => {
+    if (authorized) {
+      await NotificationWrapper.sendLocal(
+        "E-Track Notify",
+        msg
+      );
+    }
+  };
+  /**
+ * Clears the expense message 60 seconds after it changes.
+ */
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -92,6 +124,8 @@ const HomeScreen = () => {
       }
 
       setExpenseMessage("Expense updated successfully.");
+      sendNote("Expense updated, did you finally pay it?!?!?");
+
 
     } else {
       const newExpense = {
@@ -104,6 +138,7 @@ const HomeScreen = () => {
       updatedExpenses.push(newExpense);
 
       setExpenseMessage("Expense added successfully.");
+      sendNote("Yet another expense added! You're really gonna have to make more money! ");
     }
 
     setExpenses(updatedExpenses);
@@ -123,6 +158,7 @@ const HomeScreen = () => {
     setSelectedExpense(undefined);
     setShowExpenseForm(false);
     setExpenseMessage("Expense deleted successfully.");
+    sendNote("You deleted an expense, Why? They don't just go away?!?!? ");
   };
 
   const [selectedExpense, setSelectedExpense] =

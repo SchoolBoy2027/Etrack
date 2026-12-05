@@ -1,6 +1,9 @@
 # ETrack
 
-ETrack is an expense-tracking mobile app built with **Expo**, **React Native**, and **TypeScript**. It provides an expense list, date filtering, and forms to create, update, and delete expenses.
+ETrack is an expense-tracking mobile app built with **Expo**, 
+**React Native**, and **TypeScript**. It provides an expense list, date filtering, and forms to create, update, and delete expenses.
+Rev002
+Updated to include Local notifications wrapper
 
 ## Features
 
@@ -10,6 +13,7 @@ ETrack is an expense-tracking mobile app built with **Expo**, **React Native**, 
 - Show CRUD confirmation messages that disappear after 30 seconds.
 - Use reusable form, validation, date, and card components.
 - Respect the Android status-bar safe area.
+- local notifications for each expense action.  
 
 ## Run the app
 
@@ -18,7 +22,8 @@ Install dependencies and start Expo from the project directory:
 ## bash
 npm install
 npx expo start
- 
+npx expo install expo-notifications expo-constants
+
 Press **a** in the Expo terminal to launch on an Android emulator. Alternatively:
 
 ## bash
@@ -39,10 +44,12 @@ src/
 │   │   ├── ExpenseForm.tsx        # Add/edit form and delete action
 │   │   └── ExpenseFormBuilder.tsx # Expense field configuration
 │   └── lib/
-│       ├── CardDeck.tsx           # Reusable grid/list card presentation
-│       ├── DateUtils.ts           # Central date operations
-│       ├── FormBuilder.tsx        # Schema-driven form rendering
-│       └── FormValidator.ts      # Form validation
+│       ├── CardDeck.tsx            # Reusable grid/list card presentation
+│       ├── DateUtils.ts            # Central date operations
+│       ├── FormBuilder.tsx         # Schema-driven form rendering
+│       ├── FormValidator.ts        # Form validation
+│       └── NotificationWrapper.ts  # WRapper around Expo Noticiations validation
+
 ├── constants/
 │   ├── CardDeckStyles.ts          # CardDeck component styles
 │   └── FormBuilderStyles.ts       # FormBuilder component styles
